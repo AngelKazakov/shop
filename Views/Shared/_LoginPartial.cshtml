@@ -72,6 +72,11 @@
                 @if (User.IsInRole("Admin"))
                 {
                     <li>
+                        <a class="dropdown-item" asp-area="Admin" asp-controller="Orders" asp-action="Index">
+                            <i class="fas fa-box" aria-hidden="true"></i> Admin Orders
+                        </a>
+                    </li>
+                    <li>
                         <a class="dropdown-item" asp-area="Admin" asp-controller="Products" asp-action="All">
                             <i class="fas fa-shield-halved text-dark"></i> Admin Products
                         </a>

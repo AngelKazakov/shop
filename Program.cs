@@ -1,6 +1,8 @@
 using FluentValidation;
 using FluentValidation.AspNetCore;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using RandomShop.Areas.Admin.Services.Order;
 using RandomShop.Areas.Admin.Services.Product;
 using RandomShop.Data;
 using RandomShop.Infrastructure;
@@ -27,6 +29,7 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services
     .AddDefaultIdentity<RandomShop.Data.Models.User>(options => options.SignIn.RequireConfirmedAccount = false)
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ShopContext>();
 builder.Services.AddControllersWithViews();
 
@@ -53,6 +56,7 @@ builder.Services.AddTransient<IEmailTemplateService, EmailTemplateService>();
 
 //Admin Area
 builder.Services.AddTransient<IAdminProductService, AdminProductService>();
+builder.Services.AddScoped<IAdminOrderService, AdminOrderService>();
 
 builder.Services.AddHttpContextAccessor();
 

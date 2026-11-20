@@ -20,6 +20,7 @@ public class AdminProductService : IAdminProductService
         this.imageService = imageService;
     }
 
+    //:TODO This method is not call anywhere in the controller.!
     public async Task<IEnumerable<AdminProductListItemViewModel>> GetAllProductsAsync()
     {
         List<AdminProductListItemViewModel> products = await this.context.ProductItems
