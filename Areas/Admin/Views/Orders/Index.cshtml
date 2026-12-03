@@ -13,13 +13,16 @@
 }
 else
 {
-    <div class="table-responsive">
-        <table class="table table-striped align-middle">
-            <thead>
+    <div class="table-responsive border rounded-3 bg-white">
+        <table class="table table-hover align-middle mb-0" aria-label="Orders">
+            <thead class="table-light">
                 <tr>
                     <th scope="col">Order number</th>
-                    <th scope="col" aria-sort="descending">Placed (UTC)</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col" class="text-nowrap" aria-sort="descending">Placed (UTC)</th>
                     <th scope="col">Status</th>
+                    <th scope="col">Shipping method</th>
+                    <th scope="col" class="text-end">Items</th>
                     <th scope="col" class="text-end">Total</th>
                 </tr>
             </thead>
@@ -27,10 +30,24 @@ else
                 @foreach (var order in Model)
                 {
                     <tr>
-                        <th scope="row">@order.OrderNumber</th>
-                        <td>@order.OrderDate.ToString("dd MMM yyyy, HH:mm")</td>
-                        <td>@order.OrderStatus</td>
-                        <td class="text-end">@order.OrderTotal.ToString("C")</td>
+                        <th scope="row">
+                            <span class="text-nowrap">@order.OrderNumber</span>
+                            <small class="d-block fw-normal text-muted">ID @order.OrderId</small>
+                        </th>
+                        <td>
+                            <div class="fw-semibold">
+                                @(string.IsNullOrWhiteSpace(order.CustomerName) ? "Name unavailable" : order.CustomerName)
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(order.CustomerEmail))
+                            {
+                                <small class="d-block text-muted text-break">@order.CustomerEmail</small>
+                            }
+                        </td>
+                        <td class="text-nowrap">@order.OrderDate.ToString("dd MMM yyyy, HH:mm")</td>
+                        <td><span class="badge rounded-pill bg-secondary">@order.StatusName</span></td>
+                        <td>@order.ShippingMethodName</td>
+                        <td class="text-end">@order.ItemCount</td>
+                        <td class="text-end text-nowrap fw-semibold">@order.Total.ToString("C")</td>
                     </tr>
                 }
             </tbody>

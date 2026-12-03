@@ -2,13 +2,21 @@
 
 public class AdminOrderListItemViewModel
 {
-    public int Id { get; set; }
+    public int OrderId { get; set; }
 
-    public string OrderNumber { get; set; }
+    public string OrderNumber { get; set; } = string.Empty;
+
+    public string CustomerEmail { get; set; } = string.Empty;
+
+    public string CustomerName { get; set; } = string.Empty;
 
     public DateTime OrderDate { get; set; }
 
-    public decimal OrderTotal { get; set; }
+    public string StatusName { get; set; } = string.Empty;
 
-    public string OrderStatus { get; set; }
+    public string ShippingMethodName { get; set; } = string.Empty;
+
+    public decimal Total { get; set; }
+
+    public int ItemCount { get; set; }
 }

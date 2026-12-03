@@ -18,15 +18,24 @@ public class AdminOrderService : IAdminOrderService
         return await this.context.ShopOrders.AsNoTracking()
             .OrderByDescending(order => order.OrderDate)
             .ThenByDescending(order => order.Id)
-            .Select(x =>
-                new AdminOrderListItemViewModel
-                {
-                    Id = x.Id,
-                    OrderNumber = x.OrderNumber,
-                    OrderDate = x.OrderDate,
-                    OrderTotal = x.OrderTotal,
-                    OrderStatus = x.OrderStatus.Status,
-                })
+            .Select(order => new AdminOrderListItemViewModel
+            {
+                OrderId = order.Id,
+                OrderNumber = order.OrderNumber,
+                CustomerEmail = order.User.Email ?? string.Empty,
+                CustomerName = ((order.User.FirstName ?? string.Empty) + " " +
+                                (order.User.LastName ?? string.Empty)).Trim(),
+                OrderDate = order.OrderDate,
+                StatusName = order.OrderStatus.Status,
+                ShippingMethodName = order.ShippingMethod.Name,
+                Total = order.OrderTotal,
+                ItemCount = order.OrderLines.Sum(line => line.Quantity)
+            })
             .ToListAsync();
+    }
+
+    public Task<AdminOrderDetailsViewModel> GetOrderDetailsAsync(int orderId)
+    {
+        throw new NotImplementedException();
     }
 }
